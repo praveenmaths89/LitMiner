@@ -129,6 +129,9 @@ sm_compare_models <- function(dtm,
 
   if (!is.null(models$stm)) {
     phi_stm <- exp(models$stm$beta$logbeta[[1]])
+    # stm returns the topic-word matrix without column names, which
+    # textmineR::CalcProbCoherence() requires. Columns follow the model vocabulary.
+    colnames(phi_stm) <- models$stm$vocab
     coh_stm <- mean(textmineR::CalcProbCoherence(phi_stm, dtm_sparse), na.rm = TRUE)
     excl_stm <- calculate_exclusivity(phi_stm)
 
