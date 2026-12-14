@@ -14,14 +14,14 @@
 #' @examples
 #' \dontrun{
 #' # Requires Scopus API key
-#' sm_set_api_key("your_api_key_here")
+#' lit_set_api_key("your_api_key_here")
 #' }
-sm_set_api_key <- function(api_key = NULL) {
+lit_set_api_key <- function(api_key = NULL) {
   if (is.null(api_key)) {
     api_key <- Sys.getenv("SCOPUS_API_KEY")
     if (api_key == "") {
       stop(
-        "No API key provided. Either pass it to sm_set_api_key() or set ",
+        "No API key provided. Either pass it to lit_set_api_key() or set ",
         "the SCOPUS_API_KEY environment variable.",
         call. = FALSE
       )
@@ -70,11 +70,11 @@ sm_set_api_key <- function(api_key = NULL) {
 #' @examples
 #' \dontrun{
 #' # Requires Scopus API key
-#' sm_set_api_key()
+#' lit_set_api_key()
 #' query <- 'TITLE-ABS-KEY("sport science" AND "machine learning")'
-#' papers <- sm_search_scopus(query, max_count = 50)
+#' papers <- lit_search_scopus(query, max_count = 50)
 #' }
-sm_search_scopus <- function(query,
+lit_search_scopus <- function(query,
                               max_count = 200,
                               batch_size = 100,
                               view = "COMPLETE",
@@ -153,11 +153,11 @@ sm_search_scopus <- function(query,
 #' @examples
 #' \dontrun{
 #' # Requires Scopus API key
-#' keywords <- sm_get_indexed_keywords(
+#' keywords <- lit_get_indexed_keywords(
 #'   doi = "10.1016/j.jsams.2020.01.001"
 #' )
 #' }
-sm_get_indexed_keywords <- function(doi = NA, eid = NA, verbose = FALSE) {
+lit_get_indexed_keywords <- function(doi = NA, eid = NA, verbose = FALSE) {
 
   if ((!is.na(doi) && nzchar(doi))) {
     id_val <- doi

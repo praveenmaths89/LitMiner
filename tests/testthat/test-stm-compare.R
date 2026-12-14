@@ -1,4 +1,4 @@
-test_that("sm_compare_models() works when stm is installed", {
+test_that("lit_compare_models() works when stm is installed", {
   skip_if_not_installed("stm")
 
   set.seed(42)
@@ -10,9 +10,9 @@ test_that("sm_compare_models() works when stm is installed", {
     stem = sample(vocab, n_docs * 20, replace = TRUE),
     n = sample(1:5, n_docs * 20, replace = TRUE)
   )
-  dtm <- suppressMessages(sm_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1))
+  dtm <- suppressMessages(lit_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1))
 
-  result <- suppressMessages(sm_compare_models(dtm, k = 3, verbose = FALSE))
+  result <- suppressMessages(lit_compare_models(dtm, k = 3, verbose = FALSE))
 
   expect_false(is.null(result$models$stm))
   expect_true("STM" %in% result$metrics$model)

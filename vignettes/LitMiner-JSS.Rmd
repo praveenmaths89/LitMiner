@@ -1,5 +1,5 @@
 ---
-title: "SportMiner: Text Mining and Topic Modeling for Sport Science Literature"
+title: "LitMiner: Literature Mining and Topic Modeling for Research Articles"
 author:
   - name: Praveen D Chougale
     affiliation: IIT Bombay
@@ -15,7 +15,7 @@ output:
     number_sections: true
 bibliography: references.bib
 vignette: >
-  %\VignetteIndexEntry{SportMiner: Text Mining and Topic Modeling for Sport Science Literature}
+  %\VignetteIndexEntry{LitMiner: Literature Mining and Topic Modeling for Research Articles}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -32,7 +32,7 @@ knitr::opts_chunk$set(
 
 # Introduction
 
-The exponential growth of scientific literature in sport science domains presents both opportunities and challenges for researchers. While vast amounts of knowledge are being generated, systematically synthesizing and identifying research trends has become increasingly difficult. **SportMiner** addresses this challenge by providing a comprehensive, integrated toolkit for mining, analyzing, and visualizing sport science literature.
+The exponential growth of scientific literature across research domains presents both opportunities and challenges for researchers. While vast amounts of knowledge are being generated, systematically synthesizing and identifying research trends has become increasingly difficult. **LitMiner** addresses this challenge by providing a comprehensive, integrated toolkit for mining, analyzing, and visualizing scientific literature.
 
 ## Motivation
 
@@ -53,11 +53,11 @@ Several R packages address components of text mining and topic modeling:
 - **stm** [@Roberts2019]: Structural Topic Models with covariates
 - **tidytext** [@Silge2016]: Text mining using tidy data principles
 
-However, no existing package provides an integrated workflow specifically designed for scientific literature analysis with domain-specific features for sport science research.
+However, no existing package provides an integrated workflow for scientific literature analysis, from retrieval through visualization, that can be applied across research domains.
 
 ## Contributions
 
-**SportMiner** makes the following contributions:
+**LitMiner** makes the following contributions:
 
 1. **Integrated workflow** from data retrieval through visualization
 2. **Scopus API integration** for systematic literature searches
@@ -70,34 +70,28 @@ However, no existing package provides an integrated workflow specifically design
 
 ## Installation
 
-Install the released version from CRAN:
-
-```{r installation}
-install.packages("SportMiner")
-```
-
-Or install the development version from GitHub:
+Install the development version from GitHub (LitMiner is not yet on CRAN):
 
 ```{r install-dev}
 # install.packages("devtools")
-devtools::install_github("praveenchougale/SportMiner")
+devtools::install_github("praveenmaths89/LitMiner")
 ```
 
 ## API Configuration
 
-SportMiner uses the Scopus API for literature retrieval. Obtain a free API key from the [Elsevier Developer Portal](https://dev.elsevier.com/).
+LitMiner uses the Scopus API for literature retrieval. Obtain a free API key from the [Elsevier Developer Portal](https://dev.elsevier.com/).
 
 ```{r api-setup}
-library(SportMiner)
+library(LitMiner)
 
 # Option 1: Set directly in session
-sm_set_api_key("your_api_key_here")
+lit_set_api_key("your_api_key_here")
 
 # Option 2: Store in .Renviron (recommended)
 # usethis::edit_r_environ()
 # Add: SCOPUS_API_KEY=your_api_key_here
 # Restart R, then:
-sm_set_api_key()
+lit_set_api_key()
 ```
 
 # Complete Workflow Example
@@ -158,7 +152,7 @@ query <- paste0(
 ### Execute Search
 
 ```{r search-execution}
-papers <- sm_search_scopus(
+papers <- lit_search_scopus(
   query = query,
   max_count = 200,
   batch_size = 100,
@@ -178,7 +172,7 @@ The function returns a data frame with columns including `title`, `abstract`, `a
 Raw abstracts require preprocessing before topic modeling.
 
 ```{r preprocess}
-processed_data <- sm_preprocess_text(
+processed_data <- lit_preprocess_text(
   data = papers,
   text_col = "abstract",
   doc_id_col = "doc_id",
@@ -202,7 +196,7 @@ The preprocessing pipeline performs:
 Create a sparse matrix representation of term frequencies.
 
 ```{r dtm}
-dtm <- sm_create_dtm(
+dtm <- lit_create_dtm(
   word_counts = processed_data,
   min_term_freq = 3,
   max_term_freq = 0.5
@@ -225,7 +219,7 @@ Parameters `min_term_freq` and `max_term_freq` control vocabulary size:
 Determine the appropriate number of topics using model evaluation metrics.
 
 ```{r optimal-k}
-k_selection <- sm_select_optimal_k(
+k_selection <- lit_select_optimal_k(
   dtm = dtm,
   k_range = seq(4, 20, by = 2),
   method = "gibbs",
@@ -244,7 +238,7 @@ The function compares models across different values of $k$ using perplexity, a 
 Fit a Latent Dirichlet Allocation (LDA) model with the optimal number of topics.
 
 ```{r train-lda}
-lda_model <- sm_train_lda(
+lda_model <- lit_train_lda(
   dtm = dtm,
   k = k_selection$optimal_k,
   method = "gibbs",
@@ -265,7 +259,7 @@ LDA [@Blei2003] models each document as a mixture of topics, where each topic is
 Compare multiple topic modeling approaches.
 
 ```{r compare-models}
-comparison <- sm_compare_models(
+comparison <- lit_compare_models(
   dtm = dtm,
   k = 10,
   seed = 1729,
@@ -292,7 +286,7 @@ The function fits three models:
 Display the most important terms for each topic.
 
 ```{r plot-terms, fig.cap="Top terms per topic with beta weights"}
-plot_terms <- sm_plot_topic_terms(
+plot_terms <- lit_plot_topic_terms(
   model = lda_model,
   n_terms = 10
 )
@@ -306,7 +300,7 @@ The visualization shows term importance (beta values) within each topic. Higher 
 Show how topics are distributed across the document collection.
 
 ```{r plot-frequency, fig.cap="Document distribution across topics"}
-plot_freq <- sm_plot_topic_frequency(
+plot_freq <- lit_plot_topic_frequency(
   model = lda_model,
   dtm = dtm
 )
@@ -321,7 +315,7 @@ Examine how topic prevalence changes over publication years.
 # Ensure papers have doc_id matching DTM rownames
 papers$doc_id <- rownames(dtm)
 
-plot_trends <- sm_plot_topic_trends(
+plot_trends <- lit_plot_topic_trends(
   model = lda_model,
   dtm = dtm,
   metadata = papers,
@@ -338,7 +332,7 @@ This visualization reveals emerging and declining research themes over time.
 Analyze relationships between author keywords.
 
 ```{r keyword-network, fig.cap="Author keyword co-occurrence network"}
-network_plot <- sm_keyword_network(
+network_plot <- lit_keyword_network(
   data = papers,
   keyword_col = "author_keywords",
   min_cooccurrence = 3,
@@ -359,7 +353,7 @@ Network analysis reveals:
 Override default preprocessing parameters.
 
 ```{r custom-preprocess}
-processed_custom <- sm_preprocess_text(
+processed_custom <- lit_preprocess_text(
   data = papers,
   text_col = "abstract",
   doc_id_col = "doc_id",
@@ -376,7 +370,7 @@ LDA performance depends on hyperparameters.
 # Test different alpha values
 alphas <- c(0.1, 0.5, 1.0)
 results <- lapply(alphas, function(a) {
-  model <- sm_train_lda(dtm, k = 10, alpha = a, seed = 1729)
+  model <- lit_train_lda(dtm, k = 10, alpha = a, seed = 1729)
   perplexity <- topicmodels::perplexity(model, dtm)
   list(alpha = a, perplexity = perplexity)
 })
@@ -411,7 +405,7 @@ write.csv(beta, "topic_term_matrix.csv")
 
 # Case Study: Sports Analytics Literature
 
-This case study demonstrates SportMiner on a systematic review of sports analytics literature.
+This case study demonstrates LitMiner on a systematic review of sports analytics literature.
 
 ## Research Question
 
@@ -433,22 +427,22 @@ query_case <- paste0(
 )
 
 # Retrieve papers
-papers_case <- sm_search_scopus(query_case, max_count = 500, verbose = TRUE)
+papers_case <- lit_search_scopus(query_case, max_count = 500, verbose = TRUE)
 
 # Full preprocessing pipeline
-processed_case <- sm_preprocess_text(papers_case, text_col = "abstract")
-dtm_case <- sm_create_dtm(processed_case, min_term_freq = 5, max_term_freq = 0.4)
+processed_case <- lit_preprocess_text(papers_case, text_col = "abstract")
+dtm_case <- lit_create_dtm(processed_case, min_term_freq = 5, max_term_freq = 0.4)
 
 # Model selection
-k_case <- sm_select_optimal_k(dtm_case, k_range = seq(6, 18, by = 2), plot = TRUE)
+k_case <- lit_select_optimal_k(dtm_case, k_range = seq(6, 18, by = 2), plot = TRUE)
 
 # Train final model
-model_case <- sm_train_lda(dtm_case, k = k_case$optimal_k,
+model_case <- lit_train_lda(dtm_case, k = k_case$optimal_k,
                            iter = 2000, seed = 1729)
 
 # Visualizations
-terms_plot <- sm_plot_topic_terms(model_case, n_terms = 12)
-trends_plot <- sm_plot_topic_trends(model_case, dtm_case, papers_case)
+terms_plot <- lit_plot_topic_terms(model_case, n_terms = 12)
+trends_plot <- lit_plot_topic_trends(model_case, dtm_case, papers_case)
 ```
 
 ## Results Interpretation
@@ -475,7 +469,7 @@ Temporal trends reveal:
 
 # Computational Performance
 
-SportMiner is designed for efficiency with large document collections.
+LitMiner is designed for efficiency with large document collections.
 
 ## Benchmarks
 
@@ -485,7 +479,7 @@ sizes <- c(100, 500, 1000, 2000)
 times <- sapply(sizes, function(n) {
   subset_dtm <- dtm_case[1:min(n, dtm_case$nrow), ]
   system.time({
-    sm_train_lda(subset_dtm, k = 10, iter = 1000)
+    lit_train_lda(subset_dtm, k = 10, iter = 1000)
   })["elapsed"]
 })
 
@@ -497,7 +491,7 @@ data.frame(documents = sizes, time_seconds = times)
 
 1. **Start small**: Test on subset before full corpus
 2. **Reduce iterations**: Use 500-1000 for exploration, 2000+ for final models
-3. **Parallel processing**: Enable for large k ranges in `sm_select_optimal_k()`
+3. **Parallel processing**: Enable for large k ranges in `lit_select_optimal_k()`
 4. **DTM filtering**: Aggressive term filtering reduces computational burden
 
 # Best Practices
@@ -507,8 +501,8 @@ data.frame(documents = sizes, time_seconds = times)
 Always set random seeds for reproducible results:
 
 ```{r reproducibility}
-sm_train_lda(dtm, k = 10, seed = 1729)
-sm_compare_models(dtm, k = 10, seed = 1729)
+lit_train_lda(dtm, k = 10, seed = 1729)
+lit_compare_models(dtm, k = 10, seed = 1729)
 ```
 
 ## Query Design
@@ -534,18 +528,18 @@ sm_compare_models(dtm, k = 10, seed = 1729)
 
 ## Visualization
 
-All plots use `theme_sportminer()` for consistent aesthetics:
+All plots use `theme_litminer()` for consistent aesthetics:
 
 ```{r custom-viz}
 library(ggplot2)
 
 # Customize theme parameters
-plot_terms + theme_sportminer(base_size = 14, grid = FALSE)
+plot_terms + theme_litminer(base_size = 14, grid = FALSE)
 ```
 
 # Summary
 
-**SportMiner** provides an integrated, efficient workflow for analyzing sport science literature. The package combines database querying, text preprocessing, topic modeling, and visualization in a unified framework. Researchers can rapidly identify research trends, discover thematic structures, and track field evolution over time.
+**LitMiner** provides an integrated, efficient workflow for analyzing scientific literature. The package combines database querying, text preprocessing, topic modeling, and visualization in a unified framework. Researchers can rapidly identify research trends, discover thematic structures, and track field evolution over time.
 
 ## Key Features
 
@@ -586,25 +580,25 @@ sessionInfo()
 
 ## Data Retrieval Functions
 
-- `sm_set_api_key()`: Configure Scopus API credentials
-- `sm_search_scopus()`: Search Scopus database
-- `sm_get_indexed_keywords()`: Retrieve indexed keywords for papers
+- `lit_set_api_key()`: Configure Scopus API credentials
+- `lit_search_scopus()`: Search Scopus database
+- `lit_get_indexed_keywords()`: Retrieve indexed keywords for papers
 
 ## Preprocessing Functions
 
-- `sm_preprocess_text()`: Tokenize and clean text data
-- `sm_create_dtm()`: Create document-term matrix
+- `lit_preprocess_text()`: Tokenize and clean text data
+- `lit_create_dtm()`: Create document-term matrix
 
 ## Topic Modeling Functions
 
-- `sm_train_lda()`: Fit LDA model
-- `sm_select_optimal_k()`: Select optimal number of topics
-- `sm_compare_models()`: Compare LDA, CTM, and STM
+- `lit_train_lda()`: Fit LDA model
+- `lit_select_optimal_k()`: Select optimal number of topics
+- `lit_compare_models()`: Compare LDA, CTM, and STM
 
 ## Visualization Functions
 
-- `sm_plot_topic_terms()`: Visualize top terms per topic
-- `sm_plot_topic_frequency()`: Show topic distribution
-- `sm_plot_topic_trends()`: Plot topic trends over time
-- `sm_keyword_network()`: Create keyword co-occurrence network
-- `theme_sportminer()`: Custom ggplot2 theme
+- `lit_plot_topic_terms()`: Visualize top terms per topic
+- `lit_plot_topic_frequency()`: Show topic distribution
+- `lit_plot_topic_trends()`: Plot topic trends over time
+- `lit_keyword_network()`: Create keyword co-occurrence network
+- `theme_litminer()`: Custom ggplot2 theme

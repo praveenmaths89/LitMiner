@@ -1,14 +1,15 @@
-# SportMiner
+# LitMiner
 
 <!-- badges: start -->
-[![CRAN status](https://www.r-pkg.org/badges/version/SportMiner)](https://CRAN.R-project.org/package=SportMiner)
-[![R-CMD-check](https://github.com/praveenmaths89/SportMiner/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/praveenmaths89/SportMiner/actions/workflows/R-CMD-check.yaml)
-[![Codecov test coverage](https://codecov.io/gh/praveenmaths89/SportMiner/graph/badge.svg)](https://app.codecov.io/gh/praveenmaths89/SportMiner)
+[![R-CMD-check](https://github.com/praveenmaths89/LitMiner/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/praveenmaths89/LitMiner/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/praveenmaths89/LitMiner/graph/badge.svg)](https://app.codecov.io/gh/praveenmaths89/LitMiner)
 <!-- badges: end -->
+
+> LitMiner was formerly called **SportMiner**. The `sm_*` functions are now `lit_*`, and `theme_sportminer()` is now `theme_litminer()`.
 
 ## Overview
 
-**SportMiner** is a comprehensive toolkit for mining, analyzing, and visualizing scientific literature in sport science domains. It provides an end-to-end workflow from data retrieval to publication-ready visualizations.
+**LitMiner** is a toolkit for mining, analyzing, and visualizing scientific literature in any research domain. The examples use sport science as one example domain. It provides an end-to-end workflow from data retrieval to publication-ready visualizations.
 
 ### Key Features
 
@@ -22,45 +23,43 @@
 ## Installation
 
 ```r
-# From CRAN
-install.packages("SportMiner")
-
-# Development version from GitHub
-devtools::install_github("praveenmaths89/SportMiner")
+# LitMiner is not yet on CRAN; install from GitHub
+# install.packages("remotes")
+remotes::install_github("praveenmaths89/LitMiner")
 ```
 
 ## Quick Start
 
 ```r
-library(SportMiner)
+library(LitMiner)
 
 # 1. Set your Scopus API key
-sm_set_api_key("your_key_here")
+lit_set_api_key("your_key_here")
 
 # 2. Search for papers
-papers <- sm_search_scopus(
+papers <- lit_search_scopus(
   query = 'TITLE-ABS-KEY("sport science" AND "machine learning")',
   max_count = 100
 )
 
 # 3. Preprocess text
-processed <- sm_preprocess_text(papers)
+processed <- lit_preprocess_text(papers)
 
 # 4. Create document-term matrix
-dtm <- sm_create_dtm(processed)
+dtm <- lit_create_dtm(processed)
 
 # 5. Find optimal number of topics
-k_selection <- sm_select_optimal_k(dtm, k_range = seq(5, 20, by = 5))
+k_selection <- lit_select_optimal_k(dtm, k_range = seq(5, 20, by = 5))
 
 # 6. Train topic model
-lda_model <- sm_train_lda(dtm, k = k_selection$optimal_k)
+lda_model <- lit_train_lda(dtm, k = k_selection$optimal_k)
 
 # 7. Visualize results
-sm_plot_topic_terms(lda_model, n_terms = 10)
-sm_plot_topic_frequency(lda_model, dtm)
+lit_plot_topic_terms(lda_model, n_terms = 10)
+lit_plot_topic_frequency(lda_model, dtm)
 
 # 8. Create keyword network
-sm_keyword_network(papers, min_cooccurrence = 2)
+lit_keyword_network(papers, min_cooccurrence = 2)
 ```
 
 ## Advanced Usage
@@ -69,7 +68,7 @@ sm_keyword_network(papers, min_cooccurrence = 2)
 
 ```r
 # Compare LDA, STM, and CTM
-comparison <- sm_compare_models(dtm, k = 10)
+comparison <- lit_compare_models(dtm, k = 10)
 
 # View metrics
 print(comparison$metrics)
@@ -88,7 +87,7 @@ print(comparison$recommendation)
 ```r
 papers$doc_id <- paste0("doc_", seq_len(nrow(papers)))
 
-sm_plot_topic_trends(
+lit_plot_topic_trends(
   model = lda_model,
   dtm = dtm,
   metadata = papers,
@@ -101,14 +100,14 @@ sm_plot_topic_trends(
 ```r
 library(ggplot2)
 
-# All plots use theme_sportminer() by default
-p <- sm_plot_topic_frequency(lda_model, dtm)
+# All plots use theme_litminer() by default
+p <- lit_plot_topic_frequency(lda_model, dtm)
 
 # Customize further
 p + labs(
   title = "Your Custom Title",
   subtitle = "Based on N papers"
-) + theme_sportminer(base_size = 14, grid = FALSE)
+) + theme_litminer(base_size = 14, grid = FALSE)
 ```
 
 ## Getting Your Scopus API Key
@@ -129,14 +128,14 @@ usethis::edit_r_environ()
 See the package vignette for detailed usage:
 
 ```r
-vignette("getting-started", package = "SportMiner")
+vignette("getting-started", package = "LitMiner")
 ```
 
 ## Design Philosophy
 
 ### CRAN Compliance
 
-SportMiner adheres to strict CRAN standards:
+LitMiner adheres to strict CRAN standards:
 
 - **No hardcoded keys**: API keys via environment variables
 - **Graceful failures**: All API calls wrapped in `tryCatch()`
@@ -146,7 +145,7 @@ SportMiner adheres to strict CRAN standards:
 
 ### Visualization Standards
 
-All plots use `theme_sportminer()`, which provides:
+All plots use `theme_litminer()`, which provides:
 
 - Clean, minimalist aesthetic
 - Colorblind-friendly palettes
@@ -159,15 +158,15 @@ For bug reports and feature requests, please contact the package maintainer.
 
 ## Citation
 
-If you use SportMiner in your research, please cite:
+If you use LitMiner in your research, please cite:
 
 ```r
-citation("SportMiner")
+citation("LitMiner")
 ```
 
 ## Related Packages
 
-- **rscopus**: Scopus API client (used by SportMiner)
+- **rscopus**: Scopus API client (used by LitMiner)
 - **topicmodels**: LDA and CTM algorithms
 - **stm**: Structural Topic Models
 - **tidytext**: Text mining framework

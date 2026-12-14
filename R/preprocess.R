@@ -26,11 +26,11 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Requires API data from sm_search_scopus()
-#' papers <- sm_search_scopus(query, max_count = 50)
-#' processed <- sm_preprocess_text(papers)
+#' # Requires API data from lit_search_scopus()
+#' papers <- lit_search_scopus(query, max_count = 50)
+#' processed <- lit_preprocess_text(papers)
 #' }
-sm_preprocess_text <- function(data,
+lit_preprocess_text <- function(data,
                                 text_col = "abstract",
                                 id_col = NULL,
                                 min_word_length = 3,
@@ -96,7 +96,7 @@ sm_preprocess_text <- function(data,
 #' for topic modeling. Filters rare terms and empty documents.
 #'
 #' @param word_counts A data.frame with columns doc_id, stem, and n, typically
-#'   produced by sm_preprocess_text().
+#'   produced by lit_preprocess_text().
 #' @param min_term_freq Minimum number of documents a term must appear in to
 #'   be retained. Default is 3.
 #' @param max_term_freq Maximum proportion of documents a term can appear in.
@@ -113,10 +113,10 @@ sm_preprocess_text <- function(data,
 #'
 #' @examples
 #' \dontrun{
-#' processed <- sm_preprocess_text(papers)
-#' dtm <- sm_create_dtm(processed)
+#' processed <- lit_preprocess_text(papers)
+#' dtm <- lit_create_dtm(processed)
 #' }
-sm_create_dtm <- function(word_counts,
+lit_create_dtm <- function(word_counts,
                            min_term_freq = 3,
                            max_term_freq = 0.5) {
 

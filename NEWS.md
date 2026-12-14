@@ -1,5 +1,9 @@
-# SportMiner (development version)
+# LitMiner (development version)
 
+* Package renamed from SportMiner to LitMiner. All `sm_*` functions are renamed
+  to `lit_*` (for example `sm_create_dtm()` is now `lit_create_dtm()`), and
+  `theme_sportminer()` is now `theme_litminer()`. No deprecated aliases are
+  provided.
 * Added GitHub Actions workflows for R CMD check and test coverage.
 * Fixed `sm_preprocess_text()`: `custom_stopwords` were compared with stemmed
   terms, so words such as "running" were not removed. Custom stopwords are now
@@ -15,7 +19,7 @@
   they are missing.
 * Removed `LazyData: true` from DESCRIPTION, since the package does not ship
   any datasets.
-* Fixed `sm_compare_models()` failing with a `colnames(phi)` error from
+* Fixed `lit_compare_models()` failing with a `colnames(phi)` error from
   `textmineR::CalcProbCoherence()` when `stm` is installed.
 
 # SportMiner 0.1.0

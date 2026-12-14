@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use SportMiner, please cite it as below."
-title: "SportMiner: A Domain-Agnostic Workflow Engine for Large-Scale Literature Mining"
+message: "If you use LitMiner, please cite it as below."
+title: "LitMiner: A Domain-Agnostic Workflow Engine for Large-Scale Literature Mining"
 version: 0.1.0
 authors:
   - family-names: Chougale
@@ -12,8 +12,8 @@ authors:
     orcid: "https://orcid.org/0000-0003-1983-2168"
     email: usha@som.iitb.ac.in
 license: MIT
-repository-code: "https://github.com/praveenmaths89/SportMiner"
-url: "https://CRAN.R-project.org/package=SportMiner"
+repository-code: "https://github.com/praveenmaths89/LitMiner"
+url: "https://CRAN.R-project.org/package=LitMiner"
 keywords:
   - R
   - text mining

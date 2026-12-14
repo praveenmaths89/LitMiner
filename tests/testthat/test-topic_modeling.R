@@ -1,19 +1,19 @@
-test_that("sm_train_lda requires k parameter", {
+test_that("lit_train_lda requires k parameter", {
   word_counts <- data.frame(
     doc_id = rep(paste0("doc", 1:10), each = 20),
     stem = sample(letters[1:20], 200, replace = TRUE),
     n = sample(1:5, 200, replace = TRUE)
   )
 
-  dtm <- sm_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
+  dtm <- lit_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
 
   expect_error(
-    sm_train_lda(dtm, k = NULL),
+    lit_train_lda(dtm, k = NULL),
     "k must be specified"
   )
 })
 
-test_that("sm_train_lda produces valid LDA model", {
+test_that("lit_train_lda produces valid LDA model", {
   set.seed(123)
 
   word_counts <- data.frame(
@@ -24,30 +24,30 @@ test_that("sm_train_lda produces valid LDA model", {
     n = sample(1:5, 600, replace = TRUE)
   )
 
-  dtm <- sm_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
+  dtm <- lit_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
 
-  model <- sm_train_lda(dtm, k = 3, method = "vem", seed = 123)
+  model <- lit_train_lda(dtm, k = 3, method = "vem", seed = 123)
 
   expect_s4_class(model, "LDA")
   expect_equal(model@k, 3)
 })
 
-test_that("sm_select_optimal_k validates k_range", {
+test_that("lit_select_optimal_k validates k_range", {
   word_counts <- data.frame(
     doc_id = rep(paste0("doc", 1:10), each = 20),
     stem = sample(letters[1:15], 200, replace = TRUE),
     n = sample(1:5, 200, replace = TRUE)
   )
 
-  dtm <- sm_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
+  dtm <- lit_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
 
   expect_error(
-    sm_select_optimal_k(dtm, k_range = c()),
+    lit_select_optimal_k(dtm, k_range = c()),
     "k_range must contain at least one value"
   )
 })
 
-test_that("sm_select_optimal_k returns correct structure", {
+test_that("lit_select_optimal_k returns correct structure", {
   skip_on_cran()
   set.seed(456)
 
@@ -59,10 +59,10 @@ test_that("sm_select_optimal_k returns correct structure", {
     n = sample(1:5, 625, replace = TRUE)
   )
 
-  dtm <- sm_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
+  dtm <- lit_create_dtm(word_counts, min_term_freq = 1, max_term_freq = 1.0)
 
   result <- suppressMessages(
-    sm_select_optimal_k(dtm, k_range = c(3, 5), method = "vem", plot = FALSE)
+    lit_select_optimal_k(dtm, k_range = c(3, 5), method = "vem", plot = FALSE)
   )
 
   expect_type(result, "list")

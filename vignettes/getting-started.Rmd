@@ -1,10 +1,10 @@
 ---
-title: "Getting Started with SportMiner"
+title: "Getting Started with LitMiner"
 author: "Praveen D Chougale and Usha Ananthakumar"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting Started with SportMiner}
+  %\VignetteIndexEntry{Getting Started with LitMiner}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 
 ## Introduction
 
-**SportMiner** is a comprehensive R package for mining, analyzing, and visualizing scientific literature in sport science domains. It provides an end-to-end workflow for:
+**LitMiner** is a comprehensive R package for mining, analyzing, and visualizing scientific literature in any research domain. Sport science is used as the example domain in this vignette. It provides an end-to-end workflow for:
 
 - Retrieving abstracts from the Scopus database
 - Preprocessing and cleaning text data
@@ -27,34 +27,37 @@ knitr::opts_chunk$set(
 - Creating publication-ready visualizations
 - Analyzing keyword co-occurrence networks
 
-This vignette demonstrates the core functionality of SportMiner through a practical example.
+This vignette demonstrates the core functionality of LitMiner through a practical example.
 
 ## Installation
 
+LitMiner is not yet on CRAN. Install the development version from GitHub:
+
 ```{r install, eval=FALSE}
-install.packages("SportMiner")
+# install.packages("remotes")
+remotes::install_github("praveenmaths89/LitMiner")
 ```
 
 ## Setting Up Your Scopus API Key
 
-Before using SportMiner, you need a Scopus API key. You can obtain one by registering at [Elsevier Developer Portal](https://dev.elsevier.com/).
+Before using LitMiner, you need a Scopus API key. You can obtain one by registering at [Elsevier Developer Portal](https://dev.elsevier.com/).
 
 ```{r api-key}
-library(SportMiner)
+library(LitMiner)
 
 # Option 1: Set directly
-sm_set_api_key("your_api_key_here")
+lit_set_api_key("your_api_key_here")
 
 # Option 2: Set via environment variable (recommended)
 # Add to your .Renviron file:
 # SCOPUS_API_KEY=your_api_key_here
 # Then restart R and run:
-sm_set_api_key()
+lit_set_api_key()
 ```
 
 ## Step 1: Retrieve Papers from Scopus
 
-Let's search for papers on talent identification in sport science that use principal component analysis or cluster analysis.
+Let's search for papers on talent identification in sport science (our example domain) that use principal component analysis or cluster analysis.
 
 ```{r search}
 # Define the search query
@@ -67,7 +70,7 @@ query <- paste0(
 )
 
 # Retrieve papers
-papers <- sm_search_scopus(
+papers <- lit_search_scopus(
   query = query,
   max_count = 100,
   verbose = TRUE
@@ -83,7 +86,7 @@ Convert the raw abstracts into a clean, stemmed word count format.
 
 ```{r preprocess}
 # Preprocess abstracts
-processed_data <- sm_preprocess_text(
+processed_data <- lit_preprocess_text(
   data = papers,
   text_col = "abstract",
   min_word_length = 3
@@ -99,7 +102,7 @@ Transform the word counts into a sparse matrix suitable for topic modeling.
 
 ```{r dtm}
 # Create DTM
-dtm <- sm_create_dtm(
+dtm <- lit_create_dtm(
   word_counts = processed_data,
   min_term_freq = 3,
   max_term_freq = 0.5
@@ -115,7 +118,7 @@ Use coherence-based selection to find the best number of topics.
 
 ```{r optimal-k}
 # Test different values of k
-k_selection <- sm_select_optimal_k(
+k_selection <- lit_select_optimal_k(
   dtm = dtm,
   k_range = seq(4, 16, by = 2),
   method = "gibbs",
@@ -133,7 +136,7 @@ Fit an LDA model using the optimal k.
 
 ```{r train-lda}
 # Train the model
-lda_model <- sm_train_lda(
+lda_model <- lit_train_lda(
   dtm = dtm,
   k = k_selection$optimal_k,
   method = "gibbs",
@@ -147,7 +150,7 @@ lda_model <- sm_train_lda(
 
 ```{r plot-terms}
 # Plot top terms
-sm_plot_topic_terms(
+lit_plot_topic_terms(
   model = lda_model,
   n_terms = 10
 )
@@ -157,7 +160,7 @@ sm_plot_topic_terms(
 
 ```{r plot-frequency}
 # Plot document distribution
-sm_plot_topic_frequency(
+lit_plot_topic_frequency(
   model = lda_model,
   dtm = dtm
 )
@@ -170,7 +173,7 @@ sm_plot_topic_frequency(
 papers$doc_id <- paste0("doc_", seq_len(nrow(papers)))
 
 # Plot trends
-sm_plot_topic_trends(
+lit_plot_topic_trends(
   model = lda_model,
   dtm = dtm,
   metadata = papers,
@@ -184,7 +187,7 @@ Visualize how author keywords co-occur across papers.
 
 ```{r keyword-network}
 # Create network
-network_plot <- sm_keyword_network(
+network_plot <- lit_keyword_network(
   data = papers,
   keyword_col = "author_keywords",
   min_cooccurrence = 2,
@@ -200,7 +203,7 @@ Compare LDA, STM, and CTM to find the best-performing model.
 
 ```{r compare-models}
 # Run comparison
-comparison <- sm_compare_models(
+comparison <- lit_compare_models(
   dtm = dtm,
   k = 10,
   seed = 1729,
@@ -219,13 +222,13 @@ best_model <- comparison$models[[tolower(comparison$recommendation)]]
 
 ## Customizing Visualizations
 
-All plotting functions use the custom `theme_sportminer()` theme, but you can customize further.
+All plotting functions use the custom `theme_litminer()` theme, but you can customize further.
 
 ```{r custom-theme}
 library(ggplot2)
 
 # Create a plot with custom theme settings
-p <- sm_plot_topic_frequency(lda_model, dtm)
+p <- lit_plot_topic_frequency(lda_model, dtm)
 
 # Add customizations
 p +
@@ -233,7 +236,7 @@ p +
     title = "Distribution of Research Topics in Sport Science",
     subtitle = "Based on 100 papers from Scopus (2010-2025)"
   ) +
-  theme_sportminer(base_size = 14, grid = FALSE)
+  theme_litminer(base_size = 14, grid = FALSE)
 ```
 
 ## Best Practices
@@ -242,10 +245,10 @@ p +
 
 2. **Reproducibility**: Always set seeds when running topic models:
    ```r
-   sm_train_lda(dtm, k = 10, seed = 1729)
+   lit_train_lda(dtm, k = 10, seed = 1729)
    ```
 
-3. **Hyperparameter Tuning**: Experiment with `min_term_freq` and `max_term_freq` in `sm_create_dtm()` to balance vocabulary size and model performance.
+3. **Hyperparameter Tuning**: Experiment with `min_term_freq` and `max_term_freq` in `lit_create_dtm()` to balance vocabulary size and model performance.
 
 4. **Model Selection**: Don't rely solely on coherence. Inspect the top terms for each topic to ensure interpretability.
 
@@ -257,10 +260,10 @@ p +
 
 ## Citation
 
-If you use SportMiner in your research, please cite:
+If you use LitMiner in your research, please cite:
 
 ```r
-citation("SportMiner")
+citation("LitMiner")
 ```
 
 ## References

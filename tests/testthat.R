@@ -1,4 +1,4 @@
 library(testthat)
-library(SportMiner)
+library(LitMiner)
 
-test_check("SportMiner")
+test_check("LitMiner")

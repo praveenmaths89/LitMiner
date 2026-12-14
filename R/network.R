@@ -26,12 +26,12 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Requires API data from sm_search_scopus()
-#' papers <- sm_search_scopus(query, max_count = 100)
-#' network_plot <- sm_keyword_network(papers, top_n = 25)
+#' # Requires API data from lit_search_scopus()
+#' papers <- lit_search_scopus(query, max_count = 100)
+#' network_plot <- lit_keyword_network(papers, top_n = 25)
 #' print(network_plot)
 #' }
-sm_keyword_network <- function(data,
+lit_keyword_network <- function(data,
                                 keyword_col = "author_keywords",
                                 separator = "; ",
                                 min_cooccurrence = 2,
