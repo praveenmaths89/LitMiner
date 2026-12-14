@@ -19,11 +19,11 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Requires trained model from sm_train_lda()
-#' lda_model <- sm_train_lda(dtm, k = 10)
-#' sm_plot_topic_terms(lda_model, n_terms = 15)
+#' # Requires trained model from lit_train_lda()
+#' lda_model <- lit_train_lda(dtm, k = 10)
+#' lit_plot_topic_terms(lda_model, n_terms = 15)
 #' }
-sm_plot_topic_terms <- function(model, n_terms = 10, topics = NULL) {
+lit_plot_topic_terms <- function(model, n_terms = 10, topics = NULL) {
 
   if (inherits(model, "LDA") || inherits(model, "CTM")) {
     topics_beta <- tidytext::tidy(model, matrix = "beta")
@@ -64,7 +64,7 @@ sm_plot_topic_terms <- function(model, n_terms = 10, topics = NULL) {
       x = "Beta (Topic-Word Probability)",
       y = NULL
     ) +
-    theme_sportminer() +
+    theme_litminer() +
     ggplot2::theme(strip.text = ggplot2::element_text(face = "bold", size = 11))
 
   return(p)
@@ -91,11 +91,11 @@ sm_plot_topic_terms <- function(model, n_terms = 10, topics = NULL) {
 #'
 #' @examples
 #' \dontrun{
-#' # Requires trained model from sm_train_lda()
-#' lda_model <- sm_train_lda(dtm, k = 10)
-#' sm_plot_topic_frequency(lda_model, dtm)
+#' # Requires trained model from lit_train_lda()
+#' lda_model <- lit_train_lda(dtm, k = 10)
+#' lit_plot_topic_frequency(lda_model, dtm)
 #' }
-sm_plot_topic_frequency <- function(model, dtm, threshold = 0.3) {
+lit_plot_topic_frequency <- function(model, dtm, threshold = 0.3) {
 
   if (inherits(model, "LDA") || inherits(model, "CTM")) {
     topics_gamma <- tidytext::tidy(model, matrix = "gamma")
@@ -132,7 +132,7 @@ sm_plot_topic_frequency <- function(model, dtm, threshold = 0.3) {
       x = "Topic",
       y = "Document Count"
     ) +
-    theme_sportminer()
+    theme_litminer()
 
   return(p)
 }
@@ -165,10 +165,10 @@ sm_plot_topic_frequency <- function(model, dtm, threshold = 0.3) {
 #' \dontrun{
 #' # Requires trained model and metadata
 #' papers$doc_id <- paste0("doc_", seq_len(nrow(papers)))
-#' lda_model <- sm_train_lda(dtm, k = 10)
-#' sm_plot_topic_trends(lda_model, dtm, metadata = papers)
+#' lda_model <- lit_train_lda(dtm, k = 10)
+#' lit_plot_topic_trends(lda_model, dtm, metadata = papers)
 #' }
-sm_plot_topic_trends <- function(model,
+lit_plot_topic_trends <- function(model,
                                   dtm,
                                   metadata,
                                   doc_id_col = "doc_id",
@@ -231,7 +231,7 @@ sm_plot_topic_trends <- function(model,
       y = "Percentage of Papers",
       fill = "Topic"
     ) +
-    theme_sportminer() +
+    theme_litminer() +
     ggplot2::theme(
       axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
       legend.position = "bottom"

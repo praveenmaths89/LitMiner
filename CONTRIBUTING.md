@@ -1,12 +1,12 @@
-# Contributing to SportMiner
+# Contributing to LitMiner
 
-Thank you for considering a contribution. SportMiner is an R package for literature mining workflows. The maintainers welcome bug reports, documentation fixes, tests, and well-scoped feature additions.
+Thank you for considering a contribution. LitMiner is an R package for literature mining workflows. The maintainers welcome bug reports, documentation fixes, tests, and well-scoped feature additions.
 
 ## How to report a problem
 
-Open a GitHub issue at https://github.com/praveenmaths89/SportMiner/issues with:
+Open a GitHub issue at https://github.com/praveenmaths89/LitMiner/issues with:
 
-- The SportMiner and R versions (`packageVersion("SportMiner")`, `R.version.string`)
+- The LitMiner and R versions (`packageVersion("LitMiner")`, `R.version.string`)
 - A minimal example (query or data snippet that does not include private API keys)
 - The expected and actual result
 

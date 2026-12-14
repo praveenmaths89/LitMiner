@@ -31,13 +31,13 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Requires document-term matrix from sm_create_dtm()
-#' dtm <- sm_create_dtm(processed_data)
-#' comparison <- sm_compare_models(dtm, k = 10)
+#' # Requires document-term matrix from lit_create_dtm()
+#' dtm <- lit_create_dtm(processed_data)
+#' comparison <- lit_compare_models(dtm, k = 10)
 #' print(comparison$metrics)
 #' print(comparison$recommendation)
 #' }
-sm_compare_models <- function(dtm,
+lit_compare_models <- function(dtm,
                                k = 10,
                                metadata = NULL,
                                prevalence = NULL,

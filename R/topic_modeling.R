@@ -31,12 +31,12 @@
 #'
 #' @examples
 #' \dontrun{
-#' # Requires document-term matrix from sm_create_dtm()
-#' dtm <- sm_create_dtm(processed_data)
-#' k_selection <- sm_select_optimal_k(dtm, k_range = c(5, 10, 15, 20))
+#' # Requires document-term matrix from lit_create_dtm()
+#' dtm <- lit_create_dtm(processed_data)
+#' k_selection <- lit_select_optimal_k(dtm, k_range = c(5, 10, 15, 20))
 #' print(k_selection$optimal_k)
 #' }
-sm_select_optimal_k <- function(dtm,
+lit_select_optimal_k <- function(dtm,
                                  k_range = seq(2, 20, by = 2),
                                  method = "gibbs",
                                  seed = 1729,
@@ -122,7 +122,7 @@ sm_select_optimal_k <- function(dtm,
 #' Fits a Latent Dirichlet Allocation (LDA) model to a document-term matrix.
 #'
 #' @param dtm A DocumentTermMatrix object.
-#' @param k Number of topics. If NULL, will attempt to use sm_select_optimal_k
+#' @param k Number of topics. If NULL, will attempt to use lit_select_optimal_k
 #'   first. Default is NULL.
 #' @param method Method for fitting. Options: "gibbs" or "vem".
 #'   Default is "gibbs".
@@ -143,11 +143,11 @@ sm_select_optimal_k <- function(dtm,
 #'
 #' @examples
 #' \dontrun{
-#' # Requires document-term matrix from sm_create_dtm()
-#' dtm <- sm_create_dtm(processed_data)
-#' lda_model <- sm_train_lda(dtm, k = 10)
+#' # Requires document-term matrix from lit_create_dtm()
+#' dtm <- lit_create_dtm(processed_data)
+#' lda_model <- lit_train_lda(dtm, k = 10)
 #' }
-sm_train_lda <- function(dtm,
+lit_train_lda <- function(dtm,
                           k = NULL,
                           method = "gibbs",
                           seed = 1729,
@@ -158,7 +158,7 @@ sm_train_lda <- function(dtm,
 
   if (is.null(k)) {
     stop(
-      "k must be specified. Use sm_select_optimal_k() to find the optimal k.",
+      "k must be specified. Use lit_select_optimal_k() to find the optimal k.",
       call. = FALSE
     )
   }

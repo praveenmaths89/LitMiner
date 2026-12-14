@@ -10,7 +10,7 @@ stopword_test_data <- data.frame(
 
 test_that("custom_stopwords given as words are removed after stemming", {
   res <- suppressMessages(
-    sm_preprocess_text(stopword_test_data, custom_stopwords = c("running", "studies"))
+    lit_preprocess_text(stopword_test_data, custom_stopwords = c("running", "studies"))
   )
   run_stem <- SnowballC::wordStem("running")
   study_stem <- SnowballC::wordStem("studies")
@@ -22,15 +22,15 @@ test_that("custom_stopwords given as words are removed after stemming", {
 
 test_that("custom_stopwords given as stems are still removed", {
   res <- suppressMessages(
-    sm_preprocess_text(stopword_test_data, custom_stopwords = SnowballC::wordStem("running"))
+    lit_preprocess_text(stopword_test_data, custom_stopwords = SnowballC::wordStem("running"))
   )
   expect_false(SnowballC::wordStem("running") %in% res$stem)
 })
 
 test_that("custom_stopwords matching ignores case and leaves other terms", {
-  base <- suppressMessages(sm_preprocess_text(stopword_test_data))
+  base <- suppressMessages(lit_preprocess_text(stopword_test_data))
   res <- suppressMessages(
-    sm_preprocess_text(stopword_test_data, custom_stopwords = "RUNNING")
+    lit_preprocess_text(stopword_test_data, custom_stopwords = "RUNNING")
   )
   expect_false(SnowballC::wordStem("running") %in% res$stem)
   expect_true("train" %in% res$stem)
@@ -41,7 +41,7 @@ test_that("custom_stopwords matching ignores case and leaves other terms", {
 })
 
 test_that("custom_stopwords = NULL leaves results unchanged", {
-  a <- suppressMessages(sm_preprocess_text(stopword_test_data))
-  b <- suppressMessages(sm_preprocess_text(stopword_test_data, custom_stopwords = NULL))
+  a <- suppressMessages(lit_preprocess_text(stopword_test_data))
+  b <- suppressMessages(lit_preprocess_text(stopword_test_data, custom_stopwords = NULL))
   expect_equal(a, b)
 })

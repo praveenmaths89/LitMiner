@@ -1,7 +1,7 @@
-#' SportMiner Custom ggplot2 Theme
+#' LitMiner Custom ggplot2 Theme
 #'
 #' A clean, professional, and colorblind-friendly ggplot2 theme designed
-#' for academic publications and presentations in sport science.
+#' for academic publications and presentations.
 #'
 #' @param base_size Base font size in points. Default is 11.
 #' @param base_family Base font family. Default is "".
@@ -18,8 +18,8 @@
 #' library(ggplot2)
 #' ggplot(mtcars, aes(wt, mpg)) +
 #'   geom_point() +
-#'   theme_sportminer()
-theme_sportminer <- function(base_size = 11,
+#'   theme_litminer()
+theme_litminer <- function(base_size = 11,
                               base_family = "",
                               grid = TRUE) {
 
