@@ -2,6 +2,8 @@
 
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/SportMiner)](https://CRAN.R-project.org/package=SportMiner)
+[![R-CMD-check](https://github.com/praveenmaths89/SportMiner/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/praveenmaths89/SportMiner/actions/workflows/R-CMD-check.yaml)
+[![Codecov test coverage](https://codecov.io/gh/praveenmaths89/SportMiner/graph/badge.svg)](https://app.codecov.io/gh/praveenmaths89/SportMiner)
 <!-- badges: end -->
 
 ## Overview
