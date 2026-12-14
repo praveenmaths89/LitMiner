@@ -13,6 +13,8 @@
   `ggraph`, `igraph` and `widyr` are only used by
   `sm_keyword_network()`, which now asks the user to install them if
   they are missing.
+* Removed `LazyData: true` from DESCRIPTION, since the package does not ship
+  any datasets.
 
 # SportMiner 0.1.0
 

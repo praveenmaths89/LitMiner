@@ -20,7 +20,6 @@ License: MIT + file LICENSE
 URL: https://github.com/praveenmaths89/SportMiner
 BugReports: https://github.com/praveenmaths89/SportMiner/issues
 Encoding: UTF-8
-LazyData: true
 Depends:
     R (>= 4.0.0)
 Imports:
