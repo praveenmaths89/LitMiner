@@ -4,6 +4,9 @@
 * Fixed `sm_preprocess_text()`: `custom_stopwords` were compared with stemmed
   terms, so words such as "running" were not removed. Custom stopwords are now
   matched against the words and against their stems, ignoring case. Added tests.
+* Added tests for the plotting functions, topic-count selection, Gibbs LDA,
+  keyword networks, and the document-term matrix helpers. These tests also run
+  on CRAN.
 
 # SportMiner 0.1.0
 
