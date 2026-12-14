@@ -1,6 +1,9 @@
 # SportMiner (development version)
 
 * Added GitHub Actions workflows for R CMD check and test coverage.
+* Fixed `sm_preprocess_text()`: `custom_stopwords` were compared with stemmed
+  terms, so words such as "running" were not removed. Custom stopwords are now
+  matched against the words and against their stems, ignoring case. Added tests.
 
 # SportMiner 0.1.0
 

@@ -24,7 +24,10 @@ doc_id column will be created. Default is NULL.}
 \item{min_word_length}{Minimum word length to retain. Default is 3.}
 
 \item{custom_stopwords}{Additional stopwords to remove beyond the standard
-English stopwords. Default is NULL.}
+English stopwords. Default is NULL. Custom stopwords are stemmed with the
+same Porter stemmer as the text, so both words (e.g. "running") and
+already stemmed terms (e.g. "run") remove all matching word forms.
+Matching is case-insensitive.}
 }
 \value{
 A data.frame with columns: doc_id, stem, and n (word count).
