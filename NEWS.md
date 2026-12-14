@@ -15,6 +15,8 @@
   they are missing.
 * Removed `LazyData: true` from DESCRIPTION, since the package does not ship
   any datasets.
+* Fixed `sm_compare_models()` failing with a `colnames(phi)` error from
+  `textmineR::CalcProbCoherence()` when `stm` is installed.
 
 # SportMiner 0.1.0
 
