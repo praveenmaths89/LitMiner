@@ -1,3 +1,7 @@
+# SportMiner (development version)
+
+* Added GitHub Actions workflows for R CMD check and test coverage.
+
 # SportMiner 0.1.0
 
 ## Initial CRAN Release
