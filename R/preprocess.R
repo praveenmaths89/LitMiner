@@ -10,7 +10,10 @@
 #'   doc_id column will be created. Default is NULL.
 #' @param min_word_length Minimum word length to retain. Default is 3.
 #' @param custom_stopwords Additional stopwords to remove beyond the standard
-#'   English stopwords. Default is NULL.
+#'   English stopwords. Default is NULL. Custom stopwords are stemmed with the
+#'   same Porter stemmer as the text, so both words (e.g. "running") and
+#'   already stemmed terms (e.g. "run") remove all matching word forms.
+#'   Matching is case-insensitive.
 #'
 #' @return A data.frame with columns: doc_id, stem, and n (word count).
 #'
@@ -60,12 +63,20 @@ sm_preprocess_text <- function(data,
   processed_words <- word_tokens %>%
     dplyr::anti_join(stop_words, by = "word") %>%
     dplyr::filter(!grepl("\\d", .data$word)) %>%
-    dplyr::filter(nchar(.data$word) >= min_word_length) %>%
+    dplyr::filter(nchar(.data$word) >= min_word_length)
+
+  if (!is.null(custom_stopwords)) {
+    custom_stopwords <- tolower(custom_stopwords)
+    processed_words <- processed_words %>%
+      dplyr::filter(!.data$word %in% custom_stopwords)
+  }
+
+  processed_words <- processed_words %>%
     dplyr::mutate(stem = SnowballC::wordStem(.data$word))
 
   if (!is.null(custom_stopwords)) {
     processed_words <- processed_words %>%
-      dplyr::filter(!.data$stem %in% custom_stopwords)
+      dplyr::filter(!.data$stem %in% SnowballC::wordStem(custom_stopwords))
   }
 
   word_counts <- processed_words %>%
