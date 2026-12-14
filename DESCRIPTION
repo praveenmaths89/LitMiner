@@ -28,7 +28,6 @@ Imports:
     dplyr,
     tidytext,
     topicmodels,
-    stm,
     ggplot2,
     rlang,
     SnowballC,
@@ -36,15 +35,16 @@ Imports:
     textmineR,
     Matrix,
     tidyr,
-    ggraph,
-    igraph,
-    widyr,
     magrittr,
     slam
 Suggests:
     testthat (>= 3.0.0),
     knitr,
     rmarkdown,
-    withr
+    withr,
+    stm,
+    ggraph,
+    igraph,
+    widyr
 RoxygenNote: 7.3.3
 VignetteBuilder: knitr

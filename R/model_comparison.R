@@ -23,7 +23,6 @@
 #'   \item{recommendation}{Character string naming the optimal model}
 #'
 #' @importFrom topicmodels LDA CTM posterior
-#' @importFrom stm stm
 #' @importFrom textmineR CalcProbCoherence
 #' @importFrom Matrix sparseMatrix
 #' @importFrom rlang .data
@@ -98,6 +97,12 @@ sm_compare_models <- function(dtm,
     ))
   }
 
+  if (!requireNamespace("stm", quietly = TRUE)) {
+    if (verbose) {
+      message("2/3 Skipping STM model: package 'stm' is not installed.")
+    }
+    models$stm <- NULL
+  } else {
   if (verbose) {
     message("2/3 Training STM model...")
   }
@@ -132,6 +137,7 @@ sm_compare_models <- function(dtm,
       coherence = coh_stm,
       exclusivity = excl_stm
     ))
+  }
   }
 
   if (verbose) {

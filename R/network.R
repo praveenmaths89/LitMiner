@@ -19,9 +19,6 @@
 #'
 #' @importFrom dplyr filter mutate count select n all_of
 #' @importFrom tidyr separate_rows
-#' @importFrom widyr pairwise_count
-#' @importFrom igraph graph_from_data_frame V
-#' @importFrom ggraph ggraph geom_edge_link geom_node_point geom_node_label
 #' @importFrom rlang .data
 #' @importFrom magrittr %>%
 #'
@@ -44,6 +41,11 @@ sm_keyword_network <- function(data,
   if (!keyword_col %in% names(data)) {
     stop("Column '", keyword_col, "' not found in data.", call. = FALSE)
   }
+
+  rlang::check_installed(
+    c("widyr", "igraph", "ggraph"),
+    reason = "to draw keyword co-occurrence networks."
+  )
 
   data_with_id <- data %>%
     dplyr::filter(!is.na(.data[[keyword_col]]) & nzchar(.data[[keyword_col]])) %>%

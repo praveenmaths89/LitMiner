@@ -7,6 +7,12 @@
 * Added tests for the plotting functions, topic-count selection, Gibbs LDA,
   keyword networks, and the document-term matrix helpers. These tests also run
   on CRAN.
+* Moved `stm`, `ggraph`, `igraph` and `widyr` from Imports to
+  Suggests. `stm` is only used by `sm_compare_models()`, which now skips
+  the STM model with a message if `stm` is not installed.
+  `ggraph`, `igraph` and `widyr` are only used by
+  `sm_keyword_network()`, which now asks the user to install them if
+  they are missing.
 
 # SportMiner 0.1.0
 
